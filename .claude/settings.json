@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "python -c \"import sys,json; d=json.load(sys.stdin); f=d.get('tool_response',{}).get('filePath') or d.get('tool_input',{}).get('file_path',''); print(f) if f else exit(0)\" | tr -d '\\r' | { read -r f; [ -n \"$f\" ] && [ -f \"$f\" ] && ! grep -qP '\\x00' \"$f\" 2>/dev/null && sed -i 's/\\r$//' \"$f\"; } 2>/dev/null || true",
+            "statusMessage": "转换 LF 换行符..."
+          }
+        ]
+      }
+    ]
+  }
+}

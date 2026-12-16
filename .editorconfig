@@ -1,0 +1,29 @@
+# EditorConfig：统一编辑器换行符和编码设置
+# EditorConfig: Unify editor line endings and encoding settings
+# https://editorconfig.org
+
+root = true
+
+[*]
+# 统一使用 LF 换行符 / Use LF line endings universally
+end_of_line = lf
+# UTF-8 编码 / UTF-8 encoding
+charset = utf-8
+# 文件末尾保留一个空行 / Ensure files end with a newline
+insert_final_newline = true
+# 去除行尾空格 / Trim trailing whitespace
+trim_trailing_whitespace = true
+# 缩进使用 4 个空格 / 4-space indentation
+indent_style = space
+indent_size = 4
+
+[*.{json,yaml,yml}]
+indent_size = 2
+
+[*.md]
+# Markdown 允许行尾空格（用于换行） / Allow trailing spaces in Markdown (line breaks)
+trim_trailing_whitespace = false
+
+[*.{bat,cmd}]
+# Windows 批处理文件使用 CRLF / Windows batch files use CRLF
+end_of_line = crlf
